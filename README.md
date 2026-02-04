@@ -8,11 +8,8 @@ A pixel-perfect recreation of the [Cursor](https://cursor.com) landing page for 
 
 ## Screenshots
 
-![Hero Section](screenshots/hero.png)
-![Features Section](screenshots/features.png)
-![Testimonials](screenshots/testimonials.png)
-
-*(Add your screenshots to a `screenshots/` folder)*
+![Screenshot 1](images/SC1.png)
+![Screenshot 2](images/SC2.png)
 
 ---
 
@@ -114,8 +111,9 @@ cursor-landing-page/
 ├── index.html          # Main HTML file
 ├── styles.css          # All CSS styles
 ├── images/
-│   └── Cursor_Icon_6.jpeg  # Favicon
-├── screenshots/        # Add your screenshots here
+│   ├── Cursor_Icon_6.jpeg  # Favicon
+│   ├── SC1.png             # Screenshot 1
+│   └── SC2.png             # Screenshot 2
 └── README.md           # This file
 ```
 
@@ -168,7 +166,7 @@ python3 -m http.server 8080
 ---
 
 ## Author
-
+Abhiraj Damodare
 **Your Name**  
 Web Dev Cohort 2026
 
