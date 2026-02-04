@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor - The AI Code Editor</title>
+    <link rel="icon" type="image/jpeg" href="images/Cursor_Icon_6.jpeg">
+    <link rel="apple-touch-icon" href="images/Cursor_Icon_6.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-container">
+            <!-- Skip to content (accessibility) -->
+            <a href="#main" class="skipnav">Skip to content</a>
+            
+            <!-- Logo -->
+            <div class="header-logo">
+                <a href="#" class="logo-link" aria-label="Homepage">
+                    <svg fill="none" class="logo-svg" viewBox="0 0 2193 545" xmlns="http://www.w3.org/2000/svg">
+                        <g fill="currentColor">
+                            <path d="m466.383 137.073-206.469-119.2034c-6.63-3.8287-14.811-3.8287-21.441 0l-206.4586 119.2034c-5.5734 3.218-9.0144 9.169-9.0144 15.615v240.375c0 6.436 3.441 12.397 9.0144 15.615l206.4686 119.203c6.63 3.829 14.811 3.829 21.441 0l206.468-119.203c5.574-3.218 9.015-9.17 9.015-15.615v-240.375c0-6.436-3.441-12.397-9.015-15.615zm-12.969 25.25-199.316 345.223c-1.347 2.326-4.904 1.376-4.904-1.319v-226.048c0-4.517-2.414-8.695-6.33-10.963l-195.7577-113.019c-2.3263-1.347-1.3764-4.905 1.3182-4.905h398.6305c5.661 0 9.199 6.136 6.368 11.041h-.009z"></path>
+                            <path d="m723.253 148.84h87.856v48.397h-84.881c-45.789 0-81.527 26.432-81.527 82.273s35.738 82.273 81.527 82.273h84.881v48.397h-91.578c-76.691 0-131.039-45.043-131.039-130.66 0-85.618 58.07-130.661 134.761-130.661z"></path>
+                            <path d="m855.781 148.84h54.348v159.7c0 39.828 18.242 58.448 61.056 58.448 42.815 0 61.055-18.61 61.055-58.448v-159.7h54.35v170.866c0 58.071-36.85 94.933-115.405 94.933-78.551 0-115.404-37.231-115.404-95.301z"></path>
+                            <path d="m1370.62 222.913c0 29.04-16.75 51.372-39.09 61.056v.746c23.45 3.354 35.37 20.103 35.73 42.814l1.12 82.641h-54.35l-1.11-73.705c-.37-16.381-10.06-26.432-29.41-26.432h-90.47v100.137h-54.34v-261.33h150.02c49.15 0 81.9 24.94 81.9 74.083zm-54.73 7.454c0-22.333-11.91-34.623-34.24-34.623h-88.61v69.236h89.34c20.47 0 33.51-12.281 33.51-34.623z"></path>
+                            <path d="m1576.09 333.85c0-18.61-11.91-26.432-29.77-27.915l-60.31-5.583c-52.12-4.837-79.3-25.318-79.3-74.83 0-49.511 33.51-76.69 81.53-76.69h133.27v46.904h-129.55c-18.61 0-30.52 9.683-30.52 28.294 0 18.61 12.28 27.547 30.9 29.04l61.42 5.214c46.54 4.091 77.06 25.318 77.06 75.198s-32.38 76.69-78.17 76.69h-139.23v-46.904h134.01c17.5 0 28.66-11.912 28.66-29.408z"></path>
+                            <path d="m1789.79 144.373c81.89 0 133.65 52.487 133.65 134.761 0 82.273-53.98 135.506-135.88 135.506s-133.65-53.233-133.65-135.506c0-82.274 53.98-134.761 135.88-134.761zm77.43 135.129c0-55.095-32.02-87.479-78.56-87.479-46.53 0-78.55 32.384-78.55 87.479 0 55.094 32.02 87.478 78.55 87.478 46.54 0 78.56-32.384 78.56-87.478z"></path>
+                            <path d="m2192.95 222.913c0 29.04-16.75 51.372-39.1 61.056v.746c23.46 3.354 35.37 20.103 35.74 42.814l1.12 82.641h-54.35l-1.12-73.705c-.36-16.381-10.05-26.432-29.4-26.432h-90.47v100.137h-54.35v-261.33h150.03c49.14 0 81.9 24.94 81.9 74.083zm-54.73 7.454c0-22.333-11.91-34.623-34.25-34.623h-88.6v69.236h89.34c20.47 0 33.51-12.281 33.51-34.623z"></path>
+                        </g>
+                    </svg>
+                    <span class="sr-only">Cursor</span>
+                </a>
+            </div>
+
+            <!-- Main Navigation (Desktop) -->
+            <nav class="main-nav" role="navigation">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="#">Features</a></li>
+                    <li><a class="nav-link" href="#">Enterprise</a></li>
+                    <li><a class="nav-link" href="#">Pricing</a></li>
+                    <li class="nav-dropdown">
+                        <a class="nav-link" href="#">Resources</a>
+                        <button class="nav-caret" type="button" aria-label="Expand Menu" aria-expanded="false">
+                            <span class="caret-icon">↓</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-card">
+                                <ul class="dropdown-grid">
+                                    <li><a class="dropdown-link" href="#">Changelog</a></li>
+                                    <li><a class="dropdown-link" href="#">Blog</a></li>
+                                    <li><a class="dropdown-link" href="#" target="_blank" rel="noopener noreferrer">Docs<span class="external-icon">&nbsp;↗</span></a></li>
+                                    <li><a class="dropdown-link" href="#">Community</a></li>
+                                    <li><a class="dropdown-link" href="#" target="_blank" rel="noopener noreferrer">Learn<span class="external-icon">&nbsp;↗</span></a></li>
+                                    <li><a class="dropdown-link" href="#">Workshops</a></li>
+                                    <li><a class="dropdown-link" href="#" target="_blank" rel="noopener noreferrer">Forum<span class="external-icon">&nbsp;↗</span></a></li>
+                                    <li><a class="dropdown-link" href="#">Careers</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Sign in</a>
+                <a class="btn btn-primary btn-sm" href="#">Download</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <!-- Hero Text -->
+                <div class="hero-text">
+                    <h1 class="hero-headline">Built to make you extraordinarily productive, Cursor is the best way to code with AI.</h1>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#">
+                            Download for macOS
+                            <span class="btn-icon" aria-hidden="true">⤓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Demo Container -->
+                <div class="demo-container">
+                    <!-- Background Image -->
+                    <div class="demo-bg">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-cc24ca462279ca23250c.jpg" alt="" class="demo-bg-img">
+                    </div>
+
+                    <!-- Demo Windows -->
+                    <div class="demo-windows">
+                        <!-- Main IDE Window -->
+                        <div class="demo-window demo-ide">
+                            <!-- Window Chrome -->
+                            <div class="window-chrome">
+                                <div class="window-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="window-title">Cursor</div>
+                                <div class="window-actions">
+                                    <span class="window-btn-text">Get Cursor</span>
+                                </div>
+                            </div>
+
+                            <!-- Window Content -->
+                            <div class="window-content">
+                                <!-- Sidebar -->
+                                <div class="ide-sidebar">
+                                    <div class="sidebar-section">
+                                        <div class="sidebar-header">In Progress <span class="count">3</span></div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon spinning">◐</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Enterprise Order Management System</div>
+                                                <div class="item-status">Generating</div>
+                                            </div>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon spinning">◐</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Analyze Tab vs Agent Usage Patterns</div>
+                                                <div class="item-status">Generating</div>
+                                            </div>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon spinning">◐</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Fix PR Comments Fetching Issue</div>
+                                                <div class="item-status">Generating</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sidebar-section">
+                                        <div class="sidebar-header">Ready for Review <span class="count">3</span></div>
+                                        <div class="sidebar-item active">
+                                            <span class="item-icon check">✓</span>
+                                            <div class="item-content">
+                                                <div class="item-title active">PyTorch MNIST Experiments</div>
+                                                <div class="item-meta"><span class="diff-add">+162</span><span class="diff-remove">-37</span> · Done, configurable MNIST...</div>
+                                            </div>
+                                            <span class="item-time">now</span>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon check">✓</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Set up Cursor Rules for Dashboard</div>
+                                                <div class="item-meta"><span class="diff-add">+37</span><span class="diff-remove">-0</span> · Set up Cursor Rules...</div>
+                                            </div>
+                                            <span class="item-time">30m</span>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon check">✓</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Bioinformatics Tools</div>
+                                                <div class="item-meta"><span class="diff-add">+135</span><span class="diff-remove">-21</span> · Bioinformatics Tools</div>
+                                            </div>
+                                            <span class="item-time">45m</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Editor Area -->
+                                <div class="ide-editor">
+                                    <!-- Tabs -->
+                                    <div class="editor-tabs">
+                                        <div class="tab active">train_model.py</div>
+                                        <div class="tab">run_experiment.py</div>
+                                        <div class="tab">config.yaml</div>
+                                    </div>
+                                    <!-- Code View -->
+                                    <div class="editor-code">
+                                        <pre><code><span class="kw">import</span> torch
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+<span class="diff-line remove"><span class="kw">from</span> torch.utils.data <span class="kw">import</span> DataLoader</span>
+<span class="diff-line add"><span class="kw">from</span> torch.utils.data <span class="kw">import</span> DataLoader, random_split</span>
+<span class="diff-line remove"><span class="kw">from</span> torchvision <span class="kw">import</span> datasets</span>
+<span class="diff-line add"><span class="kw">from</span> torchvision <span class="kw">import</span> datasets, transforms</span>
+<span class="diff-line add"><span class="kw">from</span> tqdm <span class="kw">import</span> tqdm</span>
+<span class="diff-line add"><span class="kw">import</span> yaml</span>
+<span class="diff-line add"><span class="kw">from</span> pathlib <span class="kw">import</span> Path</span>
+<span class="diff-line add"><span class="kw">import</span> json</span>
+
+<span class="diff-line remove"><span class="kw">def</span> <span class="fn">get_dataloaders</span>(batch_size=<span class="num">64</span>):</span>
+<span class="diff-line add"><span class="kw">def</span> <span class="fn">load_config</span>(config_path=<span class="str">"experiments/config.yaml"</span>):</span>
+<span class="diff-line add">  <span class="kw">with</span> open(config_path) <span class="kw">as</span> f:</span>
+<span class="diff-line add">    <span class="kw">return</span> yaml.safe_load(f)</span>
+
+<span class="diff-line add"><span class="kw">def</span> <span class="fn">get_dataloaders</span>(config):</span>
+<span class="diff-line add">  transform_list = [transforms.ToTensor()]</span>
+<span class="diff-line add">  <span class="kw">if</span> config[<span class="str">'data'</span>].get(<span class="str">'normalize'</span>, True):</span>
+<span class="diff-line add">    transform_list.append(transforms.Normalize((<span class="num">0.1307</span>,), (<span class="num">0.3081</span>,)))</span></code></pre>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Panel -->
+                                <div class="ide-chat">
+                                    <div class="chat-header">PyTorch MNIST Experiments</div>
+                                    <div class="chat-content">
+                                        <div class="chat-prompt">Add mixed precision training, learning rate scheduling, and proper validation. Also create an experiment config system so I can easily run different hyperparameter settings.</div>
+                                        <div class="chat-response">
+                                            <div class="response-item"><span class="bullet">⬢</span> Thought 10s</div>
+                                            <div class="response-item"><span class="bullet">⬢</span> Searched PyTorch mixed precision training best practices</div>
+                                            <div class="response-item"><span class="bullet">⬢</span> Read notebooks/train_model.py (current implementation)</div>
+                                            <div class="response-text">I'll enhance your MNIST trainer with a complete experiment framework including mixed precision, validation splitting, and proper configuration management.</div>
+                                            <div class="file-change">
+                                                <span class="file-icon">📄</span>
+                                                <span class="file-name">train_model.py</span>
+                                                <span class="diff-add">+156</span>
+                                                <span class="diff-remove">-34</span>
+                                            </div>
+                                            <div class="response-summary">
+                                                <p>Done, configurable MNIST experiment framework with AMP and reports.</p>
+                                                <p>• <strong>Training</strong>: AMP, train/val split, cosine schedule</p>
+                                                <p>• <strong>Experimentation</strong>: YAML config, saved history</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="chat-input">
+                                        <input type="text" placeholder="Plan, search, build anything..." disabled>
+                                        <div class="chat-input-footer">
+                                            <span class="agent-badge">∞ Agent</span>
+                                            <span class="model-badge">GPT-5.2 ▼</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CLI Window -->
+                        <div class="demo-window demo-cli">
+                            <div class="window-chrome">
+                                <div class="window-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="window-title">agent</div>
+                                <div class="window-actions">
+                                    <span class="window-btn-text">Get CLI</span>
+                                </div>
+                            </div>
+                            <div class="cli-content">
+                                <div class="cli-header">
+                                    <div class="cli-label">Cursor Agent</div>
+                                    <div class="cli-path">~/Repos/ml-research-notebook</div>
+                                    <div class="cli-title">PyTorch MNIST Experiments</div>
+                                </div>
+                                <div class="cli-prompt">Add mixed precision training, learning rate scheduling, and proper validation.</div>
+                                <div class="cli-output">
+                                    <div class="cli-line">⬢ Thought 10s</div>
+                                    <div class="cli-line">⬢ Searched PyTorch mixed precision training best practices</div>
+                                    <div class="cli-line">⬢ Read notebooks/train_model.py</div>
+                                    <div class="cli-text">I'll enhance your MNIST trainer with a complete experiment framework.</div>
+                                    <div class="cli-file">train_model.py <span class="diff-add">+156</span> <span class="diff-remove">-34</span></div>
+                                </div>
+                                <div class="cli-input-area">
+                                    <span class="cli-arrow">→</span>
+                                    <input type="text" placeholder="Add a follow-up" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Garden Section -->
+        <section class="logo-garden-section" id="logo-garden">
+            <div class="container">
+                <h2 class="logo-garden-title">Trusted every day by millions of professional developers.</h2>
+                <div class="logo-garden-grid">
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-beae7a1f5d7eb381a872.svg" alt="Stripe" loading="lazy">
+                    </div>
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-53062f7690ae5b0cdbed.svg" alt="OpenAI" loading="lazy">
+                    </div>
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-eb9e0a5931092d4db1dd.svg" alt="Linear" loading="lazy">
+                    </div>
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-da55192921531e5fd2ba.svg" alt="Datadog" loading="lazy">
+                    </div>
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-e3678011b17782740f98.svg" alt="NVIDIA" loading="lazy">
+                    </div>
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-105275382af564c3ab7c.svg" alt="Figma" loading="lazy">
+                    </div>
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-cf60827b1c3f341d19ef.svg" alt="Ramp" loading="lazy">
+                    </div>
+                    <div class="logo-card">
+                        <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-37d2d1a1edcce15ca38c.svg" alt="Adobe" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Cards Section -->
+        <section class="features-section">
+            <!-- Feature 1: Agent -->
+            <div class="container feature-container">
+                <a class="feature-card feature-card--left" href="#">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Agent turns ideas into code</h3>
+                        <p class="feature-description">A human-AI programmer, orders of magnitude more effective than any developer alone.</p>
+                        <span class="btn-tertiary">Learn about Agent →</span>
+                    </div>
+                    <div class="feature-demo">
+                        <div class="feature-demo-bg">
+                            <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-d3c8107d95ae7f6604ad.jpg" alt="" loading="lazy">
+                        </div>
+                        <div class="feature-window agent-window">
+                            <div class="window-chrome">
+                                <div class="window-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="window-title">Cursor</div>
+                            </div>
+                            <div class="agent-window-content">
+                                <!-- Agent Sidebar -->
+                                <div class="agent-sidebar">
+                                    <div class="sidebar-section">
+                                        <div class="sidebar-header">In Progress <span class="count">3</span></div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon spinning">◐</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Enterprise Order Management System</div>
+                                                <div class="item-status">Generating</div>
+                                            </div>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon spinning">◐</span>
+                                            <div class="item-content">
+                                                <div class="item-title">PyTorch MNIST Experiments</div>
+                                                <div class="item-status">Generating</div>
+                                            </div>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon spinning">◐</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Fix PR Comments Fetching Issue</div>
+                                                <div class="item-status">Generating</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="sidebar-section">
+                                        <div class="sidebar-header">Ready for Review <span class="count">3</span></div>
+                                        <div class="sidebar-item active">
+                                            <span class="item-icon check">✓</span>
+                                            <div class="item-content">
+                                                <div class="item-title active">Analyze Tab vs Agent Usage Patterns</div>
+                                                <div class="item-meta">All set! We now track focus share...</div>
+                                            </div>
+                                            <span class="item-time">now</span>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon check">✓</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Set up Cursor Rules for Dashboard</div>
+                                                <div class="item-meta"><span class="diff-add">+37</span><span class="diff-remove">-0</span> · Set up Cursor Rules...</div>
+                                            </div>
+                                            <span class="item-time">30m</span>
+                                        </div>
+                                        <div class="sidebar-item">
+                                            <span class="item-icon check">✓</span>
+                                            <div class="item-content">
+                                                <div class="item-title">Bioinformatics Tools</div>
+                                                <div class="item-meta"><span class="diff-add">+135</span><span class="diff-remove">-21</span> · Bioinformatics Tools</div>
+                                            </div>
+                                            <span class="item-time">45m</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Agent Chat Panel -->
+                                <div class="agent-chat">
+                                    <div class="agent-chat-header">Analyze Tab vs Agent Usage Patterns</div>
+                                    <div class="agent-chat-content">
+                                        <div class="agent-prompt">Help me understand how teams split their focus between the tab view and the agents panel across our workspaces.</div>
+                                        <div class="agent-response">
+                                            <div class="response-item"><span class="bullet">⬢</span> Thought 7s</div>
+                                            <div class="response-item"><span class="bullet">⬢</span> Reviewed workspace usage exports</div>
+                                            <div class="response-text">I'll build an analytics toolkit that highlights tab versus agent adoption and switching behavior:</div>
+                                            <div class="file-change">
+                                                <span class="file-icon">📄</span>
+                                                <span class="file-name">summary.py</span>
+                                                <span class="diff-add">+150</span>
+                                                <span class="diff-remove">-0</span>
+                                            </div>
+                                            <div class="response-text">Next I'll normalize the interaction labels and add session tagging:</div>
+                                            <div class="file-change">
+                                                <span class="file-icon">📄</span>
+                                                <span class="file-name">segmentation.py</span>
+                                                <span class="diff-add">+94</span>
+                                                <span class="diff-remove">-0</span>
+                                            </div>
+                                            <div class="response-text">All set! We now track focus share, switching rates, and rolling engagement.</div>
+                                        </div>
+                                    </div>
+                                    <div class="agent-input">
+                                        <input type="text" placeholder="Plan, search, build anything..." disabled>
+                                        <div class="agent-input-footer">
+                                            <span class="agent-badge">∞ Agent</span>
+                                            <span class="model-badge">GPT-5.2 ▼</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Feature 2: Tab Autocomplete -->
+            <div class="container feature-container">
+                <a class="feature-card feature-card--right" href="#">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Magically accurate autocomplete</h3>
+                        <p class="feature-description">Our custom Tab model predicts your next action with striking speed and precision.</p>
+                        <span class="btn-tertiary">Learn about Tab →</span>
+                    </div>
+                    <div class="feature-demo">
+                        <div class="feature-demo-bg">
+                            <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-e7193be5129e61392f38.png" alt="" loading="lazy">
+                        </div>
+                        <div class="feature-window tab-window">
+                            <div class="window-chrome">
+                                <div class="window-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="window-title">Cursor</div>
+                            </div>
+                            <div class="tab-window-content">
+                                <div class="tab-editor">
+                                    <div class="editor-tabs">
+                                        <div class="tab active">Dashboard.tsx</div>
+                                        <div class="tab">SupportChat.tsx</div>
+                                    </div>
+                                    <div class="tab-code">
+                                        <pre><code><span class="str">"use client"</span>;
+
+<span class="kw">import</span> React, { useState } <span class="kw">from</span> <span class="str">"react"</span>;
+<span class="kw">import</span> Navigation <span class="kw">from</span> <span class="str">"./Navigation"</span>;
+<span class="kw">import</span> SupportChat <span class="kw">from</span> <span class="str">"./SupportChat"</span>;
+
+<span class="kw">export default function</span> <span class="fn">Dashboard</span>() {
+  <span class="kw">const</span> [activeTab, setActiveTab] = <span class="fn">useState</span>(<span class="str">"support"</span>);
+
+  <span class="kw">return</span> (
+    &lt;<span class="tag">div</span> <span class="attr">className</span>=<span class="str">"flex h-[600px] border rounded-lg overflow-hidden"</span>&gt;
+      &lt;<span class="tag">div</span> <span class="attr">className</span>=<span class="str">"w-64 border-r"</span>&gt;
+
+      &lt;/<span class="tag">div</span>&gt;
+      &lt;<span class="tag">div</span> <span class="attr">className</span>=<span class="str">"w-80 border-l"</span>&gt;
+        &lt;<span class="comp">SupportChat</span> /&gt;
+      &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  );
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Feature 3: Ecosystem (Slack + GitHub) -->
+            <div class="container feature-container">
+                <a class="feature-card feature-card--left" href="#">
+                    <div class="feature-content">
+                        <h3 class="feature-title">Everywhere software gets built</h3>
+                        <p class="feature-description">Cursor is in GitHub reviewing your PRs, a teammate in Slack, and anywhere else you work.</p>
+                        <span class="btn-tertiary">Learn about Cursor's ecosystem →</span>
+                    </div>
+                    <div class="feature-demo feature-demo--stacked">
+                        <div class="feature-demo-bg">
+                            <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-85923e7fafe00c9c0d1f.jpg" alt="" loading="lazy">
+                        </div>
+                        <!-- Slack Window -->
+                        <div class="feature-window slack-window">
+                            <div class="window-chrome">
+                                <div class="window-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="window-title">Slack</div>
+                            </div>
+                            <div class="slack-content">
+                                <div class="slack-header">
+                                    <div class="slack-channel">#ask-cursor</div>
+                                    <div class="slack-members">8 members</div>
+                                </div>
+                                <div class="slack-messages">
+                                    <div class="slack-message">
+                                        <img src="https://cursor.com/marketing-static/users/dylan.png" alt="dylan" class="slack-avatar">
+                                        <div class="slack-msg-content">
+                                            <div class="slack-msg-header">
+                                                <span class="slack-name">dylan</span>
+                                                <span class="slack-time">16/09/2025</span>
+                                            </div>
+                                            <div class="slack-msg-text">small thing but would be really good to have anchor links on the website for releases</div>
+                                        </div>
+                                    </div>
+                                    <div class="slack-divider"><span>4 replies</span></div>
+                                    <div class="slack-message">
+                                        <img src="https://cursor.com/marketing-static/users/eric.jpeg" alt="eric" class="slack-avatar">
+                                        <div class="slack-msg-content">
+                                            <div class="slack-msg-header">
+                                                <span class="slack-name">eric</span>
+                                                <span class="slack-time">16/09/2025</span>
+                                            </div>
+                                            <div class="slack-msg-text">checks out<br><strong>@cursor</strong> can you take a stab?</div>
+                                        </div>
+                                    </div>
+                                    <div class="slack-message">
+                                        <img src="https://cursor.com/marketing-static/icon-192x192.png" alt="Cursor" class="slack-avatar">
+                                        <div class="slack-msg-content">
+                                            <div class="slack-msg-header">
+                                                <span class="slack-name">Cursor</span>
+                                                <span class="slack-badge">APP</span>
+                                                <span class="slack-time">16/09/2025</span>
+                                            </div>
+                                            <div class="slack-msg-text">I implemented direct linking for changelog entries and updated Node.js version constraints.</div>
+                                            <div class="slack-actions">
+                                                <span class="slack-btn slack-btn-primary">View PR</span>
+                                                <span class="slack-btn">Open in Cursor</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- GitHub PR Window -->
+                        <div class="feature-window github-window">
+                            <div class="window-chrome">
+                                <div class="window-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="window-title">GitHub Pull Request</div>
+                            </div>
+                            <div class="github-content">
+                                <div class="github-review-header">
+                                    <div class="github-review-icon">👁</div>
+                                    <div class="github-review-info">
+                                        <span class="github-reviewer">cursor</span>
+                                        <span class="github-bot-badge">bot</span>
+                                        <span class="github-meta">reviewed 1m ago</span>
+                                    </div>
+                                </div>
+                                <div class="github-file-path">src/vs/workbench/composer/browser/components/ComposerUnifiedDropdown.tsx</div>
+                                <div class="github-diff">
+                                    <div class="diff-line remove">
+                                        <span class="line-num">3292</span>
+                                        <span class="line-content">-  {selectedMode().keybinding}</span>
+                                    </div>
+                                    <div class="diff-line add">
+                                        <span class="line-num">3293</span>
+                                        <span class="line-content">+  {composerOpenModeToggleKeybinding}</span>
+                                    </div>
+                                </div>
+                                <div class="github-comment">
+                                    <img src="https://cursor.com/marketing-static/icon-192x192.png" alt="cursor" class="github-avatar">
+                                    <div class="github-comment-content">
+                                        <div class="github-comment-header">
+                                            <span class="github-name">cursor</span>
+                                            <span class="github-bot-badge">bot</span>
+                                            <span class="github-meta">1m ago</span>
+                                        </div>
+                                        <div class="github-comment-title">Bug: Function Returns Object Instead of String (Logic bug)</div>
+                                        <div class="github-comment-text">The <code>composerOpenModeToggleKeybinding</code> is a function that needs to be called to get its value.</div>
+                                        <div class="github-actions">
+                                            <span class="github-btn">⬢ Fix in Cursor</span>
+                                            <span class="github-btn">Fix in Web</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="testimonials-heading">The new way to build software.</h2>
+                <div class="testimonials-grid">
+                    <!-- Testimonial 1 - Diana Hu -->
+                    <div class="testimonial-card">
+                        <figure class="testimonial-figure">
+                            <blockquote class="testimonial-quote">
+                                <p>It was night and day from one batch to another, adoption went from single digits to over 80%. It just spread like wildfire, all the best builders were using Cursor.</p>
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/avatars/diana-hu-avatar.png" alt="Diana Hu" loading="lazy">
+                                </div>
+                                <figcaption class="testimonial-info">
+                                    <span class="testimonial-name">Diana Hu</span>
+                                    <span class="testimonial-role">General Partner, Y Combinator</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <!-- Testimonial 2 - shadcn -->
+                    <div class="testimonial-card">
+                        <figure class="testimonial-figure">
+                            <blockquote class="testimonial-quote">
+                                <p>The most useful AI tool that I currently pay for, hands down, is Cursor. It's fast, autocompletes when and where you need it to, handles brackets properly, sensible keyboard shortcuts, bring-your-own-model... everything is well put together.</p>
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/avatars/shadcn-avatar.png" alt="shadcn" loading="lazy">
+                                </div>
+                                <figcaption class="testimonial-info">
+                                    <span class="testimonial-name">shadcn</span>
+                                    <span class="testimonial-role">Creator of shadcn/ui</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <!-- Testimonial 3 - Andrej Karpathy -->
+                    <div class="testimonial-card">
+                        <figure class="testimonial-figure">
+                            <blockquote class="testimonial-quote">
+                                <p>The best LLM applications have an autonomy slider: you control how much independence to give the AI. In Cursor, you can do Tab completion, Cmd+K for targeted edits, or you can let it rip with the full autonomy agentic version.</p>
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/avatars/andrej-karpathy-avatar.png" alt="Andrej Karpathy" loading="lazy">
+                                </div>
+                                <figcaption class="testimonial-info">
+                                    <span class="testimonial-name">Andrej Karpathy</span>
+                                    <span class="testimonial-role">CEO, Eureka Labs</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <!-- Testimonial 4 - Patrick Collison -->
+                    <div class="testimonial-card">
+                        <figure class="testimonial-figure">
+                            <blockquote class="testimonial-quote">
+                                <p>Cursor quickly grew from hundreds to thousands of extremely enthusiastic Stripe employees. We spend more on R&amp;D and software creation than any other undertaking, and there's significant economic outcomes when making that process more efficient and productive.</p>
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/avatars/patrick-collison-avatar.png" alt="Patrick Collison" loading="lazy">
+                                </div>
+                                <figcaption class="testimonial-info">
+                                    <span class="testimonial-name">Patrick Collison</span>
+                                    <span class="testimonial-role">Co-Founder &amp; CEO, Stripe</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <!-- Testimonial 5 - ThePrimeagen -->
+                    <div class="testimonial-card">
+                        <figure class="testimonial-figure">
+                            <blockquote class="testimonial-quote">
+                                <p>It's official.
+
+I hate vibe coding.
+I love Cursor tab coding.
+
+It's wild.</p>
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/avatars/theprimeagen-avatar.png" alt="ThePrimeagen" loading="lazy">
+                                </div>
+                                <figcaption class="testimonial-info">
+                                    <span class="testimonial-name">ThePrimeagen</span>
+                                    <span class="testimonial-role">@ThePrimeagen</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <!-- Testimonial 6 - Greg Brockman -->
+                    <div class="testimonial-card">
+                        <figure class="testimonial-figure">
+                            <blockquote class="testimonial-quote">
+                                <p>It's definitely becoming more fun to be a programmer. It's less about digging through pages and more about what you want to happen. We are at the 1% of what's possible, and it's in interactive experiences like Cursor where models like GPT-5 shine brightest.</p>
+                            </blockquote>
+                            <div class="testimonial-author">
+                                <div class="testimonial-avatar">
+                                    <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/avatars/greg-brockman-avatar.jpg" alt="Greg Brockman" loading="lazy">
+                                </div>
+                                <figcaption class="testimonial-info">
+                                    <span class="testimonial-name">Greg Brockman</span>
+                                    <span class="testimonial-role">President, OpenAI</span>
+                                </figcaption>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stay on the Frontier Section -->
+        <section class="frontier-section">
+            <div class="container">
+                <div class="frontier-header">
+                    <h2 class="frontier-heading">Stay on the frontier</h2>
+                </div>
+                <div class="frontier-grid">
+                    <!-- Card 1: Access the best models -->
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="frontier-card">
+                        <div class="frontier-card-content">
+                            <div>
+                                <h3 class="frontier-card-title">Access the best models</h3>
+                                <p class="frontier-card-desc">Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, and xAI.</p>
+                            </div>
+                            <div class="frontier-card-link">
+                                <span class="btn-tertiary">Explore models ↗</span>
+                            </div>
+                        </div>
+                        <figure class="frontier-card-figure">
+                            <div class="frontier-media-container">
+                                <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-0f82efbbc1a26deeca19.png" alt="" loading="lazy">
+                                <div class="frontier-overlay">
+                                    <div class="model-menu">
+                                        <div class="model-menu-item">
+                                            <span class="model-name">Auto</span>
+                                            <span class="model-badge">Suggested</span>
+                                        </div>
+                                        <div class="model-menu-item">
+                                            <span class="model-name">Composer 1</span>
+                                        </div>
+                                        <div class="model-menu-item">
+                                            <span class="model-name">GPT-5.2</span>
+                                            <span class="model-badge">High Fast</span>
+                                        </div>
+                                        <div class="model-menu-item model-menu-item--selected">
+                                            <span class="model-name">Claude Sonnet 4.5</span>
+                                            <span class="model-check">✓</span>
+                                        </div>
+                                        <div class="model-menu-item">
+                                            <span class="model-name">Claude Opus 4.5</span>
+                                        </div>
+                                        <div class="model-menu-item">
+                                            <span class="model-name">Gemini 3 Pro</span>
+                                        </div>
+                                        <div class="model-menu-item">
+                                            <span class="model-name">Grok Code</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </figure>
+                    </a>
+
+                    <!-- Card 2: Complete codebase understanding -->
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="frontier-card">
+                        <div class="frontier-card-content">
+                            <div>
+                                <h3 class="frontier-card-title">Complete codebase understanding</h3>
+                                <p class="frontier-card-desc">Cursor learns how your codebase works, no matter the scale or complexity.</p>
+                            </div>
+                            <div class="frontier-card-link">
+                                <span class="btn-tertiary">Learn about semantic search ↗</span>
+                            </div>
+                        </div>
+                        <figure class="frontier-card-figure">
+                            <div class="frontier-media-container">
+                                <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/misc/asset-3cb319c263fd5a76115b.png" alt="" loading="lazy">
+                                <div class="frontier-overlay">
+                                    <div class="search-demo">
+                                        <div class="search-input">Where are these menu label colors defined?</div>
+                                        <ul class="search-results">
+                                            <li class="search-result-item"><span class="search-label">Grepped</span> Choose a model</li>
+                                            <li class="search-result-item"><span class="search-label">Searched</span> Where is the model picker UI i...</li>
+                                            <li class="search-result-item"><span class="search-label">Searched</span> How are model labels colored ...</li>
+                                            <li class="search-result-item search-result-item--faded">Reading</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </figure>
+                    </a>
+
+                    <!-- Card 3: Develop enduring software -->
+                    <a href="#" class="frontier-card">
+                        <div class="frontier-card-content">
+                            <div>
+                                <h3 class="frontier-card-title">Develop enduring software</h3>
+                                <p class="frontier-card-desc">Trusted by over half of the Fortune 500 to accelerate development, securely and at scale.</p>
+                            </div>
+                            <div class="frontier-card-link">
+                                <span class="btn-tertiary">Explore enterprise →</span>
+                            </div>
+                        </div>
+                        <figure class="frontier-card-figure">
+                            <div class="frontier-media-container frontier-media-container--photo">
+                                <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/homepage/homepage-team-photo-1.jpg" alt="Team photo" loading="lazy">
+                            </div>
+                        </figure>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Changelog Section -->
+        <section class="changelog-section">
+            <div class="container">
+                <h2 class="changelog-heading">Changelog</h2>
+                <div class="changelog-grid">
+                    <!-- Article 1 -->
+                    <article class="changelog-article">
+                        <a href="#" class="changelog-card">
+                            <div class="changelog-meta">
+                                <span class="changelog-label">2.4</span>
+                                <time datetime="2026-01-22T00:00:00.000Z" class="changelog-date">Jan 22, 2026</time>
+                            </div>
+                            <p class="changelog-title">Subagents, Skills, and Image Generation</p>
+                        </a>
+                    </article>
+
+                    <!-- Article 2 -->
+                    <article class="changelog-article">
+                        <a href="#" class="changelog-card">
+                            <div class="changelog-meta">
+                                <time datetime="2026-01-16T00:00:00.000Z" class="changelog-date">Jan 16, 2026</time>
+                            </div>
+                            <p class="changelog-title">CLI Agent Modes and Cloud Handoff</p>
+                        </a>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article class="changelog-article">
+                        <a href="#" class="changelog-card">
+                            <div class="changelog-meta">
+                                <time datetime="2026-01-08T00:00:00.000Z" class="changelog-date">Jan 8, 2026</time>
+                            </div>
+                            <p class="changelog-title">New CLI Features and Improved CLI Performance</p>
+                        </a>
+                    </article>
+
+                    <!-- Article 4 -->
+                    <article class="changelog-article">
+                        <a href="#" class="changelog-card">
+                            <div class="changelog-meta">
+                                <span class="changelog-label">2.3</span>
+                                <time datetime="2025-12-22T00:00:00.000Z" class="changelog-date">Dec 22, 2025</time>
+                            </div>
+                            <p class="changelog-title">Layout Customization and Stability Improvements</p>
+                        </a>
+                    </article>
+                </div>
+                <a href="#" class="changelog-link">See what's new in Cursor →</a>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <div class="team-header">
+                    <h2 class="team-heading">Cursor is an applied team focused on building the future of coding.</h2>
+                    <div class="team-actions">
+                        <a href="#" class="btn">Join us <span class="btn-icon">→</span></a>
+                    </div>
+                </div>
+                <a href="#" class="team-photo-link">
+                    <img src="https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/homepage/homepage-team-photo.jpg" alt="Cursor team" loading="lazy" class="team-photo">
+                </a>
+            </div>
+        </section>
+
+        <!-- Recent Highlights Section -->
+        <section class="highlights-section">
+            <div class="container">
+                <div class="highlights-grid">
+                    <div class="highlights-sidebar">
+                        <h2 class="highlights-heading">Recent highlights</h2>
+                    </div>
+                    <div class="highlights-content">
+                        <!-- Article 1 -->
+                        <article class="highlight-article">
+                            <a href="#" class="highlight-card">
+                                <div class="highlight-card-content">
+                                    <p class="highlight-title">Introducing Cursor 2.0 and Composer</p>
+                                    <p class="highlight-desc">A new interface and our first coding model, both purpose-built for working with agents.</p>
+                                </div>
+                                <div class="highlight-meta">
+                                    <span class="highlight-category">Product</span>
+                                    <span class="highlight-separator">·</span>
+                                    <time datetime="2025-10-29T04:54:48.600Z" class="highlight-date">Oct 29, 2025</time>
+                                </div>
+                            </a>
+                        </article>
+
+                        <!-- Article 2 -->
+                        <article class="highlight-article">
+                            <a href="#" class="highlight-card">
+                                <div class="highlight-card-content">
+                                    <p class="highlight-title">Improving Cursor Tab with online RL</p>
+                                    <p class="highlight-desc">Our new Tab model makes 21% fewer suggestions while having 28% higher accept rate.</p>
+                                </div>
+                                <div class="highlight-meta">
+                                    <span class="highlight-category">Research</span>
+                                    <span class="highlight-separator">·</span>
+                                    <time datetime="2025-09-12T01:16:00.000Z" class="highlight-date">Sep 12, 2025</time>
+                                </div>
+                            </a>
+                        </article>
+
+                        <!-- Article 3 -->
+                        <article class="highlight-article">
+                            <a href="#" class="highlight-card">
+                                <div class="highlight-card-content">
+                                    <p class="highlight-title">1.5x faster MoE training with custom MXFP8 kernels</p>
+                                    <p class="highlight-desc">Achieving a 3.5x MoE layer speedup with a complete rebuild for Blackwell GPUs.</p>
+                                </div>
+                                <div class="highlight-meta">
+                                    <span class="highlight-category">Research</span>
+                                    <span class="highlight-separator">·</span>
+                                    <time datetime="2025-08-29T02:55:25.007Z" class="highlight-date">Aug 29, 2025</time>
+                                </div>
+                            </a>
+                        </article>
+
+                        <a href="#" class="highlights-link">View more posts →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-heading">Try Cursor now.</h2>
+                    <div class="cta-actions">
+                        <a class="btn" href="#">
+                            Download for macOS
+                            <span class="btn-icon" aria-hidden="true">⤓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <nav class="footer-nav">
+                <div class="footer-grid">
+                    <!-- Product -->
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Product</h3>
+                        <ul class="footer-list">
+                            <li><a href="#" class="footer-link">Features</a></li>
+                            <li><a href="#" class="footer-link">Enterprise</a></li>
+                            <li><a href="#" class="footer-link">Web Agents</a></li>
+                            <li><a href="#" class="footer-link">Bugbot</a></li>
+                            <li><a href="#" class="footer-link">CLI</a></li>
+                            <li><a href="#" class="footer-link">Pricing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Resources</h3>
+                        <ul class="footer-list">
+                            <li><a href="#" class="footer-link">Download</a></li>
+                            <li><a href="#" class="footer-link">Changelog</a></li>
+                            <li><a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">Docs <span class="external">↗</span></a></li>
+                            <li><a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">Learn <span class="external">↗</span></a></li>
+                            <li><a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">Forum <span class="external">↗</span></a></li>
+                            <li><a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">Status <span class="external">↗</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Company -->
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Company</h3>
+                        <ul class="footer-list">
+                            <li><a href="#" class="footer-link">Careers</a></li>
+                            <li><a href="#" class="footer-link">Blog</a></li>
+                            <li><a href="#" class="footer-link">Community</a></li>
+                            <li><a href="#" class="footer-link">Workshops</a></li>
+                            <li><a href="#" class="footer-link">Students</a></li>
+                            <li><a href="#" class="footer-link">Brand</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Legal -->
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Legal</h3>
+                        <ul class="footer-list">
+                            <li><a href="#" class="footer-link">Terms of Service</a></li>
+                            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                            <li><a href="#" class="footer-link">Data Use</a></li>
+                            <li><a href="#" class="footer-link">Security</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Connect -->
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Connect</h3>
+                        <ul class="footer-list">
+                            <li><a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">X <span class="external">↗</span></a></li>
+                            <li><a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn <span class="external">↗</span></a></li>
+                            <li><a href="#" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube <span class="external">↗</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <small class="footer-copyright">© 2026 Cursor</small>
+                    <small class="footer-soc">🛡 <a href="#" class="footer-link">SOC 2 Certified</a></small>
+                </div>
+                <div class="footer-controls">
+                    <div class="theme-toggle">
+                        <button class="theme-btn theme-btn--active" aria-label="System theme">☐</button>
+                        <button class="theme-btn" aria-label="Light theme">☀</button>
+                        <button class="theme-btn" aria-label="Dark theme">☽</button>
+                    </div>
+                    <button class="language-btn">
+                        <span>⊕</span>
+                        English
+                        <span>∨</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
